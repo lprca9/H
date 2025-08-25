@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اللقاء التعريفي للموظفين الجدد - تجمع تبوك الصحي</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #00A79D;
+            --secondary-color: #005A87;
+            --accent-color: #FDB913;
+            --gradient-bg: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            --gradient-hover: linear-gradient(135deg, #00c2b3 0%, #007cb8 100%);
+            --white: #ffffff;
+            --gray-100: #f8f9fa;
+            --gray-200: #e9ecef;
+            --gray-300: #dee2e6;
+            --gray-600: #6c757d;
+            --gray-800: #343a40;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.15);
+            --shadow-xl: 0 20px 40px rgba(0, 0, 0, 0.2);
+            --border-radius: 16px;
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-fast: all 0.2s ease;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Tajawal', 'IBM Plex Sans Arabic', sans-serif;
+            line-height: 1.6;
+            color: var(--gray-800);
+            background: radial-gradient(1000px 600px at 20% -10%, rgba(0,167,157,.08), transparent 60%),
+                        radial-gradient(900px 500px at 120% 10%, rgba(0,90,135,.08), transparent 60%),
+                        linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            overflow-x: hidden;
+            text-rendering: optimizeLegibility;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Loading Screen */
+        .loading-screen { position: fixed; inset: 0; background: var(--gradient-bg); display: flex; justify-content: center; align-items: center; z-index: 9999; transition: opacity 0.5s ease; }
+        .loading-spinner { width: 60px; height: 60px; border: 4px solid rgba(255, 255, 255, 0.3); border-top: 4px solid white; border-radius: 50%; animation: spin 1s linear infinite; }
+        @keyframes spin { 0% { transform: rotate(0deg);} 100% { transform: rotate(360deg);} }
+
+        /* Language Toggle */
+        .language-toggle{ position: fixed; top: 20px; right: 20px; z-index: 1000; background: var(--white); border: none; padding: 12px 18px; border-radius: 30px; box-shadow: var(--shadow); cursor: pointer; transition: var(--transition); font-weight: 600; font-size: 0.9rem; backdrop-filter: blur(10px); }
+        .language-toggle:hover{ transform: translateY(-3px) scale(1.05); box-shadow: var(--shadow-lg); background: var(--gradient-bg); color:#fff; }
+
+        /* Back to Top */
+        .back-to-top{ position: fixed; bottom: 30px; right: 30px; width: 55px; height: 55px; background: var(--gradient-bg); color:#fff; border:none; border-radius:50%; cursor:pointer; opacity:0; visibility:hidden; transition:var(--transition); z-index:1000; display:flex; align-items:center; justify-content:center; font-size:1.2rem; outline:2px solid transparent; outline-offset: 2px; }
+        .back-to-top.visible{ opacity:1; visibility:visible; }
+        .back-to-top:hover{ transform: translateY(-5px) scale(1.1); box-shadow:var(--shadow-xl); background:var(--gradient-hover); }
+
+        /* Hero */
+        .hero{ background: var(--gradient-bg); color:#fff; padding: 120px 0 100px; text-align:center; position:relative; overflow:hidden; }
+        .hero::before{ content:''; position:absolute; inset:0; background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="white" opacity="0.1"/><circle cx="75" cy="75" r="1" fill="white" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>'); opacity:.3; }
+        .hero::after{ content:''; position:absolute; left:0; right:0; bottom:0; height:100px; background: linear-gradient(to top, rgba(248, 249, 250, 0.12), transparent); }
+        .container{ max-width:1200px; margin:0 auto; padding:0 20px; position:relative; z-index:1; }
+        .hero-title{ font-size: 4rem; font-weight:700; margin-bottom:25px; opacity:0; animation: typewriter 2s ease-out .5s forwards; text-shadow: 2px 2px 4px rgba(0,0,0,.3); }
+        .hero-subtitle{ font-size:1.4rem; margin-bottom:50px; opacity:0; animation: fadeInUp 1s ease-out 1.5s forwards; text-shadow: 1px 1px 2px rgba(0,0,0,.2); }
+        .hero-icons{ display:flex; justify-content:center; gap:40px; margin-top:50px; }
+        .hero-icon{ width:90px; height:90px; background: rgba(255,255,255,.2); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:2.2rem; animation: float 3s ease-in-out infinite; backdrop-filter: blur(15px); border:2px solid rgba(255,255,255,.3); transition: var(--transition); }
+        .hero-icon:hover{ transform: translateY(-10px) scale(1.1); background: rgba(255,255,255,.3); box-shadow: var(--shadow-lg); }
+        .hero-icon:nth-child(2){ animation-delay:.5s; }
+        .hero-icon:nth-child(3){ animation-delay:1s; }
+
+        /* Countdown */
+        .countdown-section{ background:#fff; padding:80px 0; text-align:center; box-shadow: var(--shadow); position:relative; }
+        .countdown-section::before{ content:''; position:absolute; inset:0; background: linear-gradient(45deg, transparent 49%, rgba(0, 167, 157, 0.05) 50%, transparent 51%); }
+        .countdown-title{ font-size:3rem; font-weight:700; margin-bottom:40px; color:var(--primary-color); position:relative; z-index:1; }
+        .countdown-timer{ display:flex; justify-content:center; gap:40px; margin-bottom:40px; position:relative; z-index:1; }
+        .countdown-item{ background: var(--gradient-bg); color:#fff; padding:25px; border-radius: var(--border-radius); min-width:140px; box-shadow: var(--shadow); transition: var(--transition); position:relative; overflow:hidden; }
+        .countdown-item::before{ content:''; position:absolute; top:0; left:-100%; width:100%; height:100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.2), transparent); transition:left .6s ease; }
+        .countdown-item:hover::before{ left:100%; }
+        .countdown-item:hover{ transform: translateY(-5px) scale(1.05); box-shadow: var(--shadow-xl); }
+        .countdown-number{ font-size:3rem; font-weight:700; display:block; text-shadow:1px 1px 2px rgba(0,0,0,.2); }
+        .countdown-label{ font-size:1rem; opacity:.9; font-weight:500; }
+
+        /* Sections */
+        .section{ padding:100px 0; opacity:0; transform: translateY(50px); transition: var(--transition); }
+        .section.visible{ opacity:1; transform: translateY(0); }
+        .section-title{ font-size:3rem; font-weight:700; text-align:center; margin-bottom:60px; color:var(--primary-color); position:relative; }
+        .section-title::after{ content:''; position:absolute; bottom:-15px; left:50%; transform: translateX(-50%); width:100px; height:5px; background: var(--gradient-bg); border-radius:3px; }
+
+        /* Cards */
+        .card-grid{ display:grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap:35px; margin-bottom:50px; }
+        .card{ background: linear-gradient(180deg, #ffffff 0%, #fbfbfb 100%); padding:35px; border-radius: var(--border-radius); box-shadow: var(--shadow); transition: var(--transition); position:relative; overflow:hidden; border: 1px solid rgba(0, 167, 157, 0.1); }
+        .card::before{ content:''; position:absolute; top:0; left:-100%; width:100%; height:100%; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6), transparent); transition:left .6s ease; }
+        .card:hover::before{ left:100%; }
+        .card:hover{ transform: translateY(-12px) scale(1.015); box-shadow: var(--shadow-xl); border-color: var(--primary-color); }
+        .card-icon{ font-size:3rem; color:var(--primary-color); margin-bottom:25px; transition: var(--transition); }
+        .card:hover .card-icon{ transform: scale(1.1) rotate(5deg); color: var(--secondary-color); }
+        .card-title{ font-size:1.4rem; font-weight:600; margin-bottom:18px; color: var(--gray-800); transition: var(--transition); }
+        .card:hover .card-title{ color: var(--primary-color); }
+        .card-description{ color: var(--gray-600); line-height:1.7; margin-bottom:25px; }
+        .card-button{ background: var(--gradient-bg); color:#fff; border:none; padding:14px 28px; border-radius:30px; cursor:pointer; transition: var(--transition); font-weight:600; text-decoration:none; display:inline-block; font-size:.95rem; position:relative; overflow:hidden; outline: 2px solid transparent; outline-offset: 2px; }
+        .card-button::before{ content:''; position:absolute; top:0; left:-100%; width:100%; height:100%; background: var(--gradient-hover); transition:left .3s ease; }
+        .card-button:hover::before{ left:0; }
+        .card-button:hover{ transform: translateY(-3px) scale(1.05); box-shadow: var(--shadow-lg); }
+        .card-button:focus-visible{ outline: 2px solid #ffd86b; }
+        .card-button span{ position:relative; z-index:1; }
+
+        /* Info Only */
+        .card.info-only{ background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%); border:2px solid var(--primary-color); }
+        .card.info-only:hover{ background: linear-gradient(135deg, #ffffff 0%, #f0f8f0 100%); }
+        .card.info-only .card-button{ background: var(--gray-600); cursor: default; pointer-events:none; }
+
+        /* Schedule Table */
+        .schedule-table{ background:#fff; border-radius: var(--border-radius); overflow:hidden; box-shadow: var(--shadow); margin:50px 0; border:1px solid rgba(0,167,157,.1); }
+        .schedule-table table{ width:100%; border-collapse:collapse; }
+        .schedule-table th{ background: var(--gradient-bg); color:#fff; padding:25px; text-align:center; font-weight:600; font-size:1.1rem; }
+        .schedule-table td{ padding:25px; text-align:center; border-bottom:1px solid var(--gray-200); transition: var(--transition-fast); }
+        .schedule-table tr:hover{ background: linear-gradient(90deg, rgba(0, 167, 157, 0.05), rgba(0, 90, 135, 0.05)); transform: scale(1.01); }
+        .schedule-table tr:hover td{ color: var(--primary-color); font-weight:500; }
+
+        /* Contact */
+        .contact-section{ background: var(--gradient-bg); color:#fff; padding:100px 0; position:relative; overflow:hidden; }
+        .contact-section::before{ content:''; position:absolute; inset:0; background:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="contact-pattern" width="50" height="50" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="2" fill="white" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23contact-pattern)"/></svg>'); }
+        .contact-grid{ display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:40px; position:relative; z-index:1; }
+        .contact-item{ text-align:center; padding:40px; background: rgba(255,255,255,.15); border-radius: var(--border-radius); backdrop-filter: blur(15px); border:1px solid rgba(255,255,255,.2); transition: var(--transition); }
+        .contact-item:hover{ transform: translateY(-10px) scale(1.05); background: rgba(255,255,255,.25); box-shadow: var(--shadow-xl); }
+        .contact-icon{ font-size:2.5rem; margin-bottom:20px; transition: var(--transition); }
+        .contact-item:hover .contact-icon{ transform: scale(1.2) rotate(10deg); }
+
+        /* Footer */
+        .footer{ background: linear-gradient(135deg, var(--gray-800) 0%, #2c3e50 100%); color:#fff; padding:60px 0; text-align:center; position:relative; }
+        .footer::before{ content:''; position:absolute; top:0; left:0; right:0; height:5px; background: var(--gradient-bg); }
+        .footer-content{ margin-bottom:20px; font-size:1.1rem; }
+        .footer-credit{ font-size:1rem; opacity:.9; margin-top:10px; padding:10px 14px; background: rgba(255,255,255,.1); border-radius:10px; display:inline-block; }
+        .footer-credit + .footer-credit{ margin-top:8px; }
+
+        /* Animations */
+        @keyframes typewriter{ from{opacity:0; transform: translateY(30px);} to{opacity:1; transform: translateY(0);} }
+        @keyframes fadeInUp{ from{opacity:0; transform: translateY(30px);} to{opacity:1; transform: translateY(0);} }
+        @keyframes float{ 0%,100%{ transform: translateY(0);} 50%{ transform: translateY(-15px);} }
+        @keyframes pulse{ 0%,100%{ transform: scale(1);} 50%{ transform: scale(1.05);} }
+
+        /* Reduced motion */
+        @media (prefers-reduced-motion: reduce){ *{ animation: none !important; transition: none !important; } }
+
+        /* RTL/LTR support */
+        [dir="ltr"] .hero-icons, [dir="ltr"] .countdown-timer, [dir="ltr"] .card-grid, [dir="ltr"] .contact-grid{ direction:ltr; }
+        [dir="ltr"] .language-toggle{ left:20px; right:auto; }
+        [dir="ltr"] .back-to-top{ left:30px; right:auto; }
+        @media (max-width:768px){ [dir="ltr"] .language-toggle{ left:15px; right:auto; } [dir="ltr"] .back-to-top{ left:25px; right:auto; } }
+
+        /* Azzam Assistant */
+        .azzam-btn{ position:fixed; left:30px; bottom:30px; z-index:1100; width:64px; height:64px; border-radius:50%; border:none; cursor:pointer; box-shadow:var(--shadow-xl); background:var(--white); color:var(--secondary-color); font-weight:700; display:flex; align-items:center; justify-content:center; gap:6px; transition:var(--transition); }
+        .azzam-btn:hover{ transform: translateY(-4px) scale(1.06); }
+        .azzam-panel{ position:fixed; left:30px; bottom:110px; width:320px; max-height:60vh; background:#fff; border-radius:18px; box-shadow:var(--shadow-xl); border:1px solid rgba(0,0,0,.06); display:none; flex-direction:column; overflow:hidden; z-index:1100; }
+        .azzam-header{ background:var(--gradient-bg); color:#fff; padding:14px 16px; display:flex; align-items:center; justify-content:space-between; }
+        .azzam-header h3{ font-size:1.05rem; margin:0; }
+        .azzam-close{ background:transparent; border:none; color:#fff; font-size:20px; cursor:pointer; }
+        .azzam-body{ padding:12px; overflow:auto; flex:1; }
+        .azzam-msg{ margin:8px 0; padding:10px 12px; border-radius:12px; line-height:1.5; }
+        .azzam-msg.user{ background:#f1f5f9; align-self:flex-end; }
+        .azzam-msg.bot{ background:#f0fffd; border:1px solid rgba(0,167,157,.25); }
+        .azzam-input{ display:flex; gap:8px; padding:10px; border-top:1px solid #eef2f7; }
+        .azzam-input input{ flex:1; padding:10px 12px; border:1px solid #e2e8f0; border-radius:12px; outline:none; }
+        .azzam-input button{ padding:10px 14px; border:none; border-radius:12px; background:var(--gradient-bg); color:#fff; cursor:pointer; }
+        @media (max-width:768px){ .azzam-panel{ left:15px; right:15px; width:auto; } .azzam-btn{ left:15px; bottom:20px; } }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen"><div class="loading-spinner"></div></div>
+
+    <!-- Language Toggle -->
+    <button class="language-toggle" id="languageToggle" aria-label="Toggle language">
+        <span class="ar-text">🌐 English</span>
+        <span class="en-text" style="display: none;">🌐 العربية</span>
+    </button>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop" aria-label="العودة للأعلى"><i class="fas fa-arrow-up"></i></button>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="container">
+            <img src="/home/ubuntu/upload/search_images/Y03eDgfZ96m3.jpg" alt="شعار تجمع تبوك الصحي" style="width: 150px; margin-bottom: 20px;">
+            <h1 class="hero-title">
+                <span class="ar-text">🎯 اللقاء التعريفي للموظفين الجدد</span>
+                <span class="en-text" style="display: none;">🎯 New Employee Orientation</span>
+            </h1>
+            <p class="hero-subtitle">
+                <span class="ar-text">🌟 مرحباً بكم في تجمع تبوك الصحي - رحلتكم المهنية تبدأ هنا</span>
+                <span class="en-text" style="display: none;">🌟 Welcome to Tabuk Health Cluster - Your Professional Journey Starts Here</span>
+            </p>
+        </div>
+    </section>
+
+    <!-- Countdown -->
+    <section class="countdown-section">
+        <div class="container">
+            <h2 class="countdown-title">
+                <span class="ar-text">⏰ العد التنازلي للقاء القادم</span>
+                <span class="en-text" style="display: none;">⏰ Countdown to Next Orientation</span>
+            </h2>
+            <div class="countdown-timer" id="countdownTimer">
+                <div class="countdown-item">
+                    <span class="countdown-number" id="days">00</span>
+                    <span class="countdown-label ar-text">أيام</span>
+                    <span class="countdown-label en-text" style="display: none;">Days</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-number" id="hours">00</span>
+                    <span class="countdown-label ar-text">ساعات</span>
+                    <span class="countdown-label en-text" style="display: none;">Hours</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-number" id="minutes">00</span>
+                    <span class="countdown-label ar-text">دقائق</span>
+                    <span class="countdown-label en-text" style="display: none;">Minutes</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-number" id="seconds">00</span>
+                    <span class="countdown-label ar-text">ثواني</span>
+                    <span class="countdown-label en-text" style="display: none;">Seconds</span>
+                </div>
+            </div>
+            <p style="font-size: 1.2rem; font-weight: 500;">
+                <span class="ar-text">📅 اللقاء القادم: 25 سبتمبر 2025 - الساعة 8:00 صباحاً</span>
+                <span class="en-text" style="display: none;">📅 Next Orientation: September 25, 2025 - 8:00 AM</span>
+            </p>
+        </div>
+    </section>
+
+    <!-- Overview -->
+    <section class="section" id="overview">
+        <div class="container">
+            <h2 class="section-title">
+                <span class="ar-text">📋 نظرة عامة</span>
+                <span class="en-text" style="display: none;">📋 Overview</span>
+            </h2>
+            <div class="card-grid">
+                <div class="card">
+                    <div class="card-icon">🏢</div>
+                    <h3 class="card-title"><span class="ar-text">فهم بيئة العمل</span><span class="en-text" style="display: none;">Understanding Work Environment</span></h3>
+                    <p class="card-description"><span class="ar-text">التعرف على ثقافة المستشفى وقيمه الأساسية وبيئة العمل الاحترافية</span><span class="en-text" style="display: none;">Learn about hospital culture, core values, and professional work environment</span></p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🛡️</div>
+                    <h3 class="card-title"><span class="ar-text">معايير الجودة والأمان</span><span class="en-text" style="display: none;">Quality & Safety Standards</span></h3>
+                    <p class="card-description"><span class="ar-text">فهم معايير الجودة والسلامة المطبقة في المستشفى وأهمية الالتزام بها</span><span class="en-text" style="display: none;">Understanding quality and safety standards applied in the hospital and importance of compliance</span></p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">⚖️</div>
+                    <h3 class="card-title"><span class="ar-text">الحقوق والواجبات</span><span class="en-text" style="display: none;">Rights & Responsibilities</span></h3>
+                    <p class="card-description"><span class="ar-text">التعرف على حقوق الموظف وواجباته وفقاً للوائح والأنظمة المعمول بها</span><span class="en-text" style="display: none;">Learn about employee rights and responsibilities according to applicable regulations</span></p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">👥</div>
+                    <h3 class="card-title"><span class="ar-text">الانتماء المؤسسي</span><span class="en-text" style="display: none;">Institutional Belonging</span></h3>
+                    <p class="card-description"><span class="ar-text">بناء روح الانتماء والولاء للمؤسسة والعمل كفريق واحد لتحقيق الأهداف</span><span class="en-text" style="display: none;">Building sense of belonging and loyalty to the institution and working as one team</span></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Orientation Sections -->
+    <section class="section" id="sections">
+        <div class="container">
+            <h2 class="section-title">
+                <span class="ar-text">🎓 أقسام اللقاء التعريفي</span>
+                <span class="en-text" style="display: none;">🎓 Orientation Sections</span>
+            </h2>
+            <div class="card-grid">
+                <div class="card">
+                    <div class="card-icon">🛡️</div>
+                    <h3 class="card-title"><span class="ar-text">الأمن والسلامة</span><span class="en-text" style="display: none;">Security & Safety</span></h3>
+                    <a href="https://sites.google.com/view/kfshsafety/الصفحة-الرئيسية" target="_blank" rel="noopener" class="card-button"><span class="ar-text">🔗 عرض التفاصيل</span><span class="en-text" style="display: none;">🔗 View Details</span></a>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🦠</div>
+                    <h3 class="card-title"><span class="ar-text">مكافحة العدوى</span><span class="en-text" style="display: none;">Infection Control</span></h3>
+                    <a href="https://drive.google.com/file/d/1l42-XQ7KNVdl7tig0shgZvKmZF3TcM-z/view?usp=sharing" target="_blank" rel="noopener" class="card-button"><span class="ar-text">🔗 عرض التفاصيل</span><span class="en-text" style="display: none;">🔗 View Details</span></a>
+                </div>
+                <div class="card">
+                    <div class="card-icon">👥</div>
+                    <h3 class="card-title"><span class="ar-text">عمليات الموارد البشرية</span><span class="en-text" style="display: none;">HR Operations</span></h3>
+                    <a href="https://sites.google.com/view/tabuk2311?usp=sharing" target="_blank" rel="noopener" class="card-button"><span class="ar-text">🔗 عرض التفاصيل</span><span class="en-text" style="display: none;">🔗 View Details</span></a>
+                </div>
+                <div class="card">
+                    <div class="card-icon">📊</div>
+                    <h3 class="card-title"><span class="ar-text">إدارة التخطيط</span><span class="en-text" style="display: none;">Planning Management</span></h3>
+                    <a href="https://sites.google.com/view/tabuk2311/%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9-%D8%A7%D9%84%D8%AA%D8%AE%D8%B7%D9%8A%D8%B7?authuser=0" target="_blank" rel="noopener" class="card-button"><span class="ar-text">🔗 عرض التفاصيل</span><span class="en-text" style="display: none;">🔗 View Details</span></a>
+                </div>
+                <div class="card info-only">
+                    <div class="card-icon">💰</div>
+                    <h3 class="card-title"><span class="ar-text">الرواتب والأنظمة</span><span class="en-text" style="display: none;">Salaries & Systems</span></h3>
+                    <button class="card-button"><span class="ar-text">ℹ️ معلومات</span><span class="en-text" style="display: none;">ℹ️ Information</span></button>
+                </div>
+                <div class="card">
+                    <div class="card-icon">⏰</div>
+                    <h3 class="card-title"><span class="ar-text">مراقبة الدوام</span><span class="en-text" style="display: none;">Attendance Monitoring</span></h3>
+                    <a href="https://drive.google.com/file/d/1YMSxkyvXF5KzTgvdRhBRJjRYxzrSg1qv/view" target="_blank" rel="noopener" class="card-button"><span class="ar-text">🔗 عرض التفاصيل</span><span class="en-text" style="display: none;">🔗 View Details</span></a>
+                </div>
+                <div class="card info-only">
+                    <div class="card-icon">🎓</div>
+                    <h3 class="card-title"><span class="ar-text">التدريب والتطوير</span><span class="en-text" style="display: none;">Training & Development</span></h3>
+                    <button class="card-button"><span class="ar-text">ℹ️ معلومات</span><span class="en-text" style="display: none;">ℹ️ Information</span></button>
+                </div>
+                <div class="card">
+                    <div class="card-icon">💖</div>
+                    <h3 class="card-title"><span class="ar-text">تجربة المريض</span><span class="en-text" style="display: none;">Patient Experience</span></h3>
+                    <a href="https://drive.google.com/file/d/1EUMxLnaI-2lpGZc9u6nr9zaZxq2PAXWU/view?usp=sharing" target="_blank" rel="noopener" class="card-button" aria-label="فتح تجربة المريض"><span class="ar-text">🔗 عرض التفاصيل</span><span class="en-text" style="display: none;">🔗 View Details</span></a>
+                </div>
+                <div class="card info-only">
+                    <div class="card-icon">💻</div>
+                    <h3 class="card-title"><span class="ar-text">تقنية المعلومات</span><span class="en-text" style="display: none;">Information Technology</span></h3>
+                    <button class="card-button"><span class="ar-text">ℹ️ معلومات</span><span class="en-text" style="display: none;">ℹ️ Information</span></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Schedule -->
+    <section class="section" id="schedule">
+        <div class="container">
+            <h2 class="section-title"><span class="ar-text">📅 جدول اللقاء التعريفي</span><span class="en-text" style="display: none;">📅 Orientation Schedule</span></h2>
+            <div class="schedule-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th><span class="ar-text">⏰ الوقت</span><span class="en-text" style="display: none;">⏰ Time</span></th>
+                            <th><span class="ar-text">📝 الموضوع</span><span class="en-text" style="display: none;">📝 Topic</span></th>
+                            <th><span class="ar-text">⏱️ المدة</span><span class="en-text" style="display: none;">⏱️ Duration</span></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>8:00 – 8:30</td><td><span class="ar-text">🎯 الاستقبال والتسجيل</span><span class="en-text" style="display: none;">🎯 Reception & Registration</span></td><td><span class="ar-text">30 دقيقة</span><span class="en-text" style="display: none;">30 minutes</span></td></tr>
+                        <tr><td>8:30 – 9:00</td><td><span class="ar-text">🎤 كلمة ترحيبية من الإدارة</span><span class="en-text" style="display: none;">🎤 Welcome Speech from Management</span></td><td><span class="ar-text">30 دقيقة</span><span class="en-text" style="display: none;">30 minutes</span></td></tr>
+                        <tr><td>9:00 – 10:00</td><td><span class="ar-text">🛡️ الأمن والسلامة ومكافحة العدوى</span><span class="en-text" style="display: none;">🛡️ Security, Safety & Infection Control</span></td><td><span class="ar-text">60 دقيقة</span><span class="en-text" style="display: none;">60 minutes</span></td></tr>
+                        <tr><td>10:00 – 10:15</td><td><span class="ar-text">☕ استراحة</span><span class="en-text" style="display: none;">☕ Break</span></td><td><span class="ar-text">15 دقيقة</span><span class="en-text" style="display: none;">15 minutes</span></td></tr>
+                        <tr><td>10:15 – 11:15</td><td><span class="ar-text">👥 عمليات الموارد البشرية والأنظمة</span><span class="en-text" style="display: none;">👥 HR Operations & Systems</span></td><td><span class="ar-text">60 دقيقة</span><span class="en-text" style="display: none;">60 minutes</span></td></tr>
+                        <tr><td>11:15 – 12:00</td><td><span class="ar-text">🏆 الجودة وتجربة المريض</span><span class="en-text" style="display: none;">🏆 Quality & Patient Experience</span></td><td><span class="ar-text">45 دقيقة</span><span class="en-text" style="display: none;">45 minutes</span></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resources -->
+    <section class="section" id="resources">
+        <div class="container">
+            <h2 class="section-title"><span class="ar-text">📚 الموارد والمستندات المهمة</span><span class="en-text" style="display: none;">📚 Important Resources & Documents</span></h2>
+            <div class="card-grid">
+                <div class="card"><div class="card-icon">📖</div><h3 class="card-title"><span class="ar-text">دليل الموظف الجديد</span><span class="en-text" style="display: none;">New Employee Guide</span></h3><a href="https://drive.google.com/drive/folders/18v4Mm-czh68GbWALodsAX-jpRPoaUiMP?usp=drive_link" target="_blank" rel="noopener" class="card-button"><span class="ar-text">📁 عرض الدليل</span><span class="en-text" style="display: none;">📁 View Guide</span></a></div>
+                <div class="card"><div class="card-icon">📄</div><h3 class="card-title"><span class="ar-text">سياسات الموارد البشرية</span><span class="en-text" style="display: none;">HR Policies</span></h3><a href="https://drive.google.com/drive/folders/18v4Mm-czh68GbWALodsAX-jpRPoaUiMP?usp=drive_link" target="_blank" rel="noopener" class="card-button"><span class="ar-text">📁 عرض السياسات</span><span class="en-text" style="display: none;">📁 View Policies</span></a></div>
+                <div class="card"><div class="card-icon">📋</div><h3 class="card-title"><span class="ar-text">النماذج والاستمارات</span><span class="en-text" style="display: none;">Forms & Applications</span></h3><a href="https://drive.google.com/drive/folders/18v4Mm-czh68GbWALodsAX-jpRPoaUiMP?usp=drive_link" target="_blank" rel="noopener" class="card-button"><span class="ar-text">📁 عرض النماذج</span><span class="en-text" style="display: none;">📁 View Forms</span></a></div>
+                <div class="card"><div class="card-icon">⏰</div><h3 class="card-title"><span class="ar-text">دليل الحضور والانصراف</span><span class="en-text" style="display: none;">Attendance Guide</span></h3><a href="https://drive.google.com/file/d/1YMSxkyvXF5KzTgvdRhBRJjRYxzrSg1qv/view" target="_blank" rel="noopener" class="card-button"><span class="ar-text">📁 عرض الدليل</span><span class="en-text" style="display: none;">📁 View Guide</span></a></div>
+                <div class="card"><div class="card-icon">⚖️</div><h3 class="card-title"><span class="ar-text">اللوائح والقوانين</span><span class="en-text" style="display: none;">Regulations & Laws</span></h3><a href="https://drive.google.com/drive/folders/18v4Mm-czh68GbWALodsAX-jpRPoaUiMP?usp=drive_link" target="_blank" rel="noopener" class="card-button"><span class="ar-text">📁 عرض اللوائح</span><span class="en-text" style="display: none;">📁 View Regulations</span></a></div>
+                <div class="card"><div class="card-icon">🎁</div><h3 class="card-title"><span class="ar-text">المزايا والحوافز</span><span class="en-text" style="display: none;">Benefits & Incentives</span></h3><a href="https://drive.google.com/drive/folders/18v4Mm-czh68GbWALodsAX-jpRPoaUiMP?usp=drive_link" target="_blank" rel="noopener" class="card-button"><span class="ar-text">📁 عرض المزايا</span><span class="en-text" style="display: none;">📁 View Benefits</span></a></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick References (icons only, no direct links) -->
+    <section class="section" id="quick-refs">
+        <div class="container">
+            <h2 class="section-title"><span class="ar-text">⚡ مراجع سريعة</span><span class="en-text" style="display: none;">⚡ Quick References</span></h2>
+            <div class="card-grid">
+                <div class="card"><div class="card-icon">📞</div><h3 class="card-title"><span class="ar-text">أرقام الطوارئ</span><span class="en-text" style="display: none;">Emergency Numbers</span></h3></div>
+                <div class="card"><div class="card-icon">🗺️</div><h3 class="card-title"><span class="ar-text">خريطة المستشفى</span><span class="en-text" style="display: none;">Hospital Map</span></h3></div>
+                <div class="card"><div class="card-icon">📅</div><h3 class="card-title"><span class="ar-text">التقويم السنوي</span><span class="en-text" style="display: none;">Annual Calendar</span></h3></div>
+                <div class="card"><div class="card-icon">❓</div><h3 class="card-title"><span class="ar-text">الأسئلة الشائعة</span><span class="en-text" style="display: none;">FAQ</span></h3></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact-section" id="contact">
+        <div class="container">
+            <h2 class="section-title" style="color: white;"><span class="ar-text">📞 التواصل</span><span class="en-text" style="display: none;">📞 Contact</span></h2>
+            <div class="contact-grid">
+                <div class="contact-item"><div class="contact-icon">📧</div><h3><span class="ar-text">البريد الإلكتروني</span><span class="en-text" style="display: none;">Email</span></h3><p>hr@kfsh-tabuk.gov.sa</p></div>
+                <div class="contact-item"><div class="contact-icon">📱</div><h3><span class="ar-text">الدعم الفني</span><span class="en-text" style="display: none;">Technical Support</span></h3><p>014 421 0000</p></div>
+                <div class="contact-item"><div class="contact-icon">📍</div><h3><span class="ar-text">العنوان</span><span class="en-text" style="display: none;">Address</span></h3><p><span class="ar-text">مستشفى الملك فهد التخصصي - تبوك</span><span class="en-text" style="display: none;">King Fahd Specialist Hospital - Tabuk</span></p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Azzam Assistant UI -->
+    <button class="azzam-btn" id="azzamBtn" aria-label="فتح المساعد عزّام">🤖</button>
+    <div class="azzam-panel" id="azzamPanel" role="dialog" aria-label="عزّام المساعد الذكي">
+        <div class="azzam-header"><h3>عزّام — المساعد الذكي</h3><button class="azzam-close" id="azzamClose" aria-label="إغلاق">×</button></div>
+        <div class="azzam-body" id="azzamBody"><div class="azzam-msg bot">مرحبا! أنا عزّام. اسألني عن الوقت، الروابط، أو أي قسم وسأرشدك. مثال: "أين مكافحة العدوى؟"</div></div>
+        <div class="azzam-input"><input id="azzamInput" type="text" placeholder="اكتب سؤالك... Enter للإرسال"/><button id="azzamSend">إرسال</button></div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <p><span class="ar-text">🌟 نحن هنا لدعمكم في رحلتكم المهنية. معاً نحو مستقبل صحي أفضل</span><span class="en-text" style="display: none;">🌟 We are here to support you in your professional journey. Together towards a better healthy future</span></p>
+                <p>&copy; 2025 <span class="ar-text">تجمع تبوك الصحي</span><span class="en-text" style="display: none;">Tabuk Health Cluster</span></p>
+            </div>
+            <div class="footer-credit">🗂️ تخطيط الموارد البشرية</div>
+            <div class="footer-credit">الإصدار الأول (تجريبي)</div>
+        </div>
+    </footer>
+
+    <script>
+        // Language Toggle
+        const languageToggle = document.getElementById('languageToggle');
+        const html = document.documentElement;
+        const savedLang = localStorage.getItem('language') || 'ar';
+        setLanguage(savedLang);
+        languageToggle.addEventListener('click', () => { const currentLang = html.getAttribute('lang'); const newLang = currentLang === 'ar' ? 'en' : 'ar'; setLanguage(newLang); localStorage.setItem('language', newLang); });
+        function setLanguage(lang){ html.setAttribute('lang', lang); html.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr'); document.querySelectorAll('.ar-text').forEach(el => el.style.display = (lang === 'ar') ? '' : 'none'); document.querySelectorAll('.en-text').forEach(el => el.style.display = (lang === 'ar') ? 'none' : ''); }
+
+        // Countdown -> 25 Sep 2025 08:00
+        function updateCountdown(){
+            const targetDate = new Date("2025-09-25T08:00:00").getTime();
+            const now = new Date().getTime();
+            const diff = targetDate - now;
+            const daysEl = document.getElementById('days');
+            const hoursEl = document.getElementById('hours');
+            const minutesEl = document.getElementById('minutes');
+            const secondsEl = document.getElementById('seconds');
+            if (diff > 0){
+                const days = Math.floor(diff / (1000*60*60*24));
+                const hours = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
+                const minutes = Math.floor((diff % (1000*60*60)) / (1000*60));
+                const seconds = Math.floor((diff % (1000*60)) / 1000);
+                daysEl.textContent = String(days).padStart(2,'0');
+                hoursEl.textContent = String(hours).padStart(2,'0');
+                minutesEl.textContent = String(minutes).padStart(2,'0');
+                secondsEl.textContent = String(seconds).padStart(2,'0');
+            } else { daysEl.textContent = '00'; hoursEl.textContent = '00'; minutesEl.textContent = '00'; secondsEl.textContent = '00'; }
+        }
+        setInterval(updateCountdown, 1000); updateCountdown();
+
+        // Loading Screen
+        window.addEventListener('load', () => { setTimeout(() => { const ls = document.getElementById('loadingScreen'); ls.style.opacity = '0'; setTimeout(() => { ls.style.display = 'none'; }, 500); }, 1200); });
+
+        // Intersection animations
+        const observer = new IntersectionObserver((entries)=>{ entries.forEach(e=>{ if (e.isIntersecting) e.target.classList.add('visible'); }); }, { threshold: .1, rootMargin: '0px 0px -50px 0px' });
+        document.querySelectorAll('.section').forEach(s=>observer.observe(s));
+
+        // Back to Top
+        const backToTop = document.getElementById('backToTop');
+        window.addEventListener('scroll', ()=>{ if (window.pageYOffset > 300){ backToTop.classList.add('visible'); } else{ backToTop.classList.remove('visible'); } });
+        backToTop.addEventListener('click', ()=> window.scrollTo({ top:0, behavior:'smooth' }));
+
+        // Smooth scroll for internal anchors
+        document.querySelectorAll('a[href^="#"]').forEach(a=>{ a.addEventListener('click', function(e){ e.preventDefault(); const target = document.querySelector(this.getAttribute('href')); if (target){ target.scrollIntoView({ behavior:'smooth', block:'start' }); } }); });
+
+        // External links click effect
+        document.querySelectorAll('a[target="_blank"]').forEach(link=>{ link.addEventListener('click', function(){ this.style.transform='scale(0.95)'; setTimeout(()=>{ this.style.transform=''; }, 200); }); });
+
+        // Sparkle hover for cards
+        document.querySelectorAll('.card').forEach(card=>{ card.addEventListener('mouseenter', function(){ if (!this.querySelector('.sparkle')){ const sparkle = document.createElement('div'); sparkle.className='sparkle'; sparkle.style.cssText = `position:absolute; top:10px; right:10px; width:20px; height:20px; background: radial-gradient(circle, #ffd700, transparent); border-radius:50%; animation: sparkle 1.5s infinite; pointer-events:none;`; this.appendChild(sparkle);} }); card.addEventListener('mouseleave', function(){ const sp = this.querySelector('.sparkle'); if (sp) sp.remove(); }); });
+        const style = document.createElement('style'); style.textContent = `@keyframes sparkle{ 0%,100%{opacity:0; transform: scale(0) rotate(0deg);} 50%{opacity:1; transform: scale(1) rotate(180deg);} }`; document.head.appendChild(style);
+
+        // ====== Azzam Assistant Logic ======
+        (function(){
+          const btn = document.getElementById('azzamBtn');
+          const panel = document.getElementById('azzamPanel');
+          const closeBtn = document.getElementById('azzamClose');
+          const body = document.getElementById('azzamBody');
+          const input = document.getElementById('azzamInput');
+          const send = document.getElementById('azzamSend');
+          const sections = [
+            { key:['سلام','مرحبا','هلا'], reply:'أهلًا! كيف أقدر أخدمك؟ اسأل عن أي قسم أو رابط.' },
+            { key:['موعد','اللقاء','متى','تاريخ'], reply:'اللقاء القادم بتاريخ 25 سبتمبر 2025 الساعة 8:00 صباحًا. يوجد عدّاد تنازلي بالأعلى.' },
+            { key:['مكافحة','عدوى','infection'], reply:'تفضل رابط مكافحة العدوى: <a href="https://drive.google.com/file/d/1l42-XQ7KNVdl7tig0shgZvKmZF3TcM-z/view?usp=sharing" target="_blank" rel="noopener">فتح المستند</a>.' },
+            { key:['تجربة','المريض','patient'], reply:'تفضل رابط تجربة المريض: <a href="https://drive.google.com/file/d/1EUMxLnaI-2lpGZc9u6nr9zaZxq2PAXWU/view?usp=sharing" target="_blank" rel="noopener">فتح العرض</a>.' },
+            { key:['الحضور','انصراف','دوام','attendance'], reply:'دليل الحضور والانصراف هنا: <a href="https://drive.google.com/file/d/1YMSxkyvXF5KzTgvdRhBRJjRYxzrSg1qv/view" target="_blank" rel="noopener">فتح الدليل</a>.' },
+            { key:['الأمن','سلامة','safety'], reply:'تفاصيل الأمن والسلامة: <a href="https://sites.google.com/view/kfshsafety/الصفحة-الرئيسية" target="_blank" rel="noopener">زيارة الصفحة</a>.' },
+            { key:['الموارد','البشرية','HR','عمليات'], reply:'عمليات الموارد البشرية: <a href="https://sites.google.com/view/tabuk2311?usp=sharing" target="_blank" rel="noopener">فتح الرابط</a>.' },
+            { key:['التخطيط','إدارة التخطيط','planning'], reply:'إدارة التخطيط: <a href="https://sites.google.com/view/tabuk2311/%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9-%D8%A7%D9%84%D8%AA%D8%AE%D8%B7%D9%8A%D8%B7?authuser=0" target="_blank" rel="noopener">فتح الصفحة</a>.' },
+            { key:['اتصال','تواصل','بريد','email','الهاتف','رقم'], reply:'تواصل: البريد hr@kfsh-tabuk.gov.sa — الهاتف 014 421 0000 — العنوان: مستشفى الملك فهد التخصصي - تبوك.' }
+          ];
+          function addMsg(text, who){ const div = document.createElement('div'); div.className = 'azzam-msg ' + (who || 'bot'); div.innerHTML = text; body.appendChild(div); body.scrollTop = body.scrollHeight; }
+          function findReply(q){ const s = q.toLowerCase(); for (const item of sections){ if (item.key.some(k => s.includes(k))) return item.reply; } return 'مو متأكد، بس بقدر أوجّهك: استخدم البحث في الصفحة (Ctrl/Cmd+F) بكلمات مثل "الأمن" أو "الحضور". أو اسألني بصيغة أخرى.'; }
+          function handleSend(){ const q = input.value.trim(); if(!q) return; input.value=''; addMsg(q, 'user'); const reply = findReply(q); setTimeout(()=> addMsg(reply, 'bot'), 300); }
+          btn.addEventListener('click', ()=>{ panel.style.display = panel.style.display==='flex' ? 'none' : 'flex'; if(panel.style.display==='flex'){ panel.style.display='flex'; input.focus(); }});
+          closeBtn.addEventListener('click', ()=> panel.style.display='none');
+          send.addEventListener('click', handleSend);
+          input.addEventListener('keydown', (e)=>{ if(e.key==='Enter'){ handleSend(); }});
+        })();
+    </script>
+</body>
+</html>
